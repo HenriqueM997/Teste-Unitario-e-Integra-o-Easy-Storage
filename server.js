@@ -384,6 +384,21 @@ app.delete('/api/lucro/:id', async (req, res) => {
 const port = process.env.PORT || 3001;
 const { exec } = require('child_process');
 
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`🚀 Servidor rodando na porta ${port}`);
+    console.log('✅ Sistema inicializado com sucesso');
+
+    const url = `http://localhost:${port}/login.html`;
+
+    // Abre automaticamente no Windows
+    exec(`start ${url}`);
+  });
+}
+
+module.exports = app;
+
+/*
 app.listen(port, () => {
   console.log(`🚀 Servidor rodando na porta ${port}`);
   console.log('✅ Sistema inicializado com sucesso');
@@ -392,4 +407,5 @@ app.listen(port, () => {
 
   // Abre automaticamente no Windows
   exec(`start ${url}`);
-});
+  
+});*/
