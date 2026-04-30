@@ -1,7 +1,7 @@
 const request = require('supertest');
 const app = require('../../server');
 
-// 🔥 MOCK DO BANCO
+//  MOCK DO BANCO
 jest.mock('pg', () => {
   const mPool = {
     query: jest.fn(),
